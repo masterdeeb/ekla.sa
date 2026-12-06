@@ -1,0 +1,6 @@
+{
+  "name": "EKLA | إكلا — قهوة مختصة وحلا في الهفوف",
+  "description": "الموقع الرسمي لمقهى إكلا EKLA في حي المحمدية (السلمانية)، الهفوف. قهوة مختصة، فرنش توست، حلويات يومية وعلب جمعات.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

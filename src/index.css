@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+:root {
+  --ekla-wine: #4D1233;
+  --ekla-wine-deep: #38091F;
+  --ekla-wine-soft: #6A2646;
+  --ekla-cream: #F7F1EB;
+  --ekla-paper: #FFFDF9;
+  --ekla-sand: #EFE7DE;
+  --ekla-ice: #BCD8EC;
+  --ekla-aqua: #A9D0D2;
+  --ekla-ink: #24151D;
+  --ekla-muted: #6E5863;
+  --ekla-line: #E5D7CC;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 84px;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--ekla-cream);
+    color: var(--ekla-ink);
+    font-family: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ekla-ice);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
+.font-latin {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 500;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Continuous organic ice-blue cream drip animation (compositor-only transform) */
+@keyframes ekla-drip-flow {
+  0%,
+  100% {
+    transform: scaleY(0.74) translateY(0px);
+  }
+  40% {
+    transform: scaleY(1.2) translateY(3px);
+  }
+  75% {
+    transform: scaleY(0.9) translateY(1px);
+  }
+}
+
+@keyframes ekla-droplet-fall {
+  0% {
+    transform: translateY(-6px) scale(0.5);
+    opacity: 0;
+  }
+  18% {
+    transform: translateY(4px) scale(1.05);
+    opacity: 0.98;
+  }
+  75% {
+    transform: translateY(38px) scale(0.92);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(56px) scale(0.4);
+    opacity: 0;
+  }
+}
+
+.ekla-drip-bar {
+  transform-origin: top center;
+  will-change: transform;
+  animation-name: ekla-drip-flow;
+  animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  animation-iteration-count: infinite;
+}
+
+.ekla-droplet {
+  will-change: transform, opacity;
+  animation-name: ekla-droplet-fall;
+  animation-timing-function: cubic-bezier(0.45, 0, 0.75, 0.6);
+  animation-iteration-count: infinite;
+}
+
+@keyframes ekla-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(50%);
+  }
+}
+
+.ekla-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: ekla-marquee 26s linear infinite;
+}
+
+.ekla-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ekla-drip-bar,
+  .ekla-droplet,
+  .ekla-marquee-track {
+    animation: none;
+  }
+}
+

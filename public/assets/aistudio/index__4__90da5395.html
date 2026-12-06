@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#51182b">
+  <meta name="description" content="إيكلا EKLA — قهوة مختصة وحلويات وفرنش توست في حي المحمدية، الهفوف. اكتشف المنيو أو اطلب عبر هنقرستيشن.">
+  <title>EKLA | إيكلا — قهوة وحلى على مزاجك</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --wine:#51182b; --wine-2:#6a263d; --ink:#241b20; --muted:#81767a;
+      --cream:#f7f3ed; --paper:#fffdf9; --line:#e9e1da; --aqua:#a9d0d2;
+      --sand:#e8d7c7; --sage:#b9c7b5; --shadow:0 24px 70px rgba(45,20,30,.12);
+      --radius:26px; --max:1220px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:'Alexandria',sans-serif;line-height:1.85}
+    a{color:inherit;text-decoration:none}
+    button,input{font:inherit}
+    button{cursor:pointer}
+    img{max-width:100%;display:block}
+    .container{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--wine);font-size:11px;font-weight:700;letter-spacing:.12em}
+    .eyebrow:before{content:"";width:26px;height:1px;background:var(--aqua)}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:22px;margin-bottom:36px}
+    .section-head h2{font-size:clamp(28px,4vw,45px);line-height:1.35;margin:10px 0 0;font-weight:600;letter-spacing:-1.5px}
+    .section-head p{color:var(--muted);max-width:360px;font-size:13px;margin:0}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:13px 23px;border-radius:999px;border:1px solid transparent;font-size:12px;font-weight:700;transition:.25s ease;white-space:nowrap}
+    .btn-primary{background:var(--aqua);color:var(--wine)}
+    .btn-primary:hover{background:#c1e1e2;transform:translateY(-2px);box-shadow:0 10px 24px #a9d0d255}
+    .btn-light{background:var(--paper);color:var(--wine)}
+    .btn-light:hover{transform:translateY(-2px);box-shadow:0 12px 28px #0002}
+    .btn-outline{border-color:#ffffff70;color:#fff;background:transparent}
+    .btn-outline:hover{background:#ffffff12;border-color:#fff}
+    .arrow{font-family:'DM Sans',sans-serif;font-size:17px;line-height:1}
+
+    /* navigation */
+    .topbar{position:sticky;top:0;z-index:50;background:#f7f3edeb;backdrop-filter:blur(18px);border-bottom:1px solid #51182b10}
+    .nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;min-width:175px}
+    .brand-mark{width:48px;height:48px;border-radius:13px;overflow:hidden;background:var(--wine);box-shadow:0 8px 20px #51182b22}
+    .brand-mark img{width:100%;height:100%;object-fit:cover}
+    .brand-name{display:flex;flex-direction:column;line-height:1.2}
+    .brand-name strong{font:700 25px/1 'DM Sans',sans-serif;letter-spacing:.05em;color:var(--wine)}
+    .brand-name small{font-size:9px;letter-spacing:.12em;color:#8c777e;margin-top:5px}
+    .nav-links{display:flex;align-items:center;gap:34px;color:#65565b;font-size:12px;font-weight:600}
+    .nav-links a{transition:color .2s}
+    .nav-links a:hover{color:var(--wine)}
+    .nav-actions{display:flex;align-items:center;gap:10px}
+    .nav-actions .btn{padding:11px 18px}
+    .menu-toggle{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--wine);font-size:22px}
+
+    /* hero */
+    .hero{background:var(--wine);color:#fff;position:relative;overflow:hidden;min-height:655px;display:flex;align-items:center}
+    .hero:before{content:"";position:absolute;width:570px;height:570px;border:1px solid #ffffff12;border-radius:50%;top:-320px;left:-160px}
+    .hero:after{content:"";position:absolute;width:390px;height:390px;border:1px solid #ffffff12;border-radius:50%;bottom:-275px;right:38%}
+    .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:70px;padding-block:78px;position:relative;z-index:1}
+    .hero-copy{padding-block:20px}
+    .hero .eyebrow{color:var(--aqua)}
+    .hero h1{font-size:clamp(44px,6.6vw,78px);line-height:1.28;letter-spacing:-3px;font-weight:500;margin:20px 0 17px}
+    .hero h1 span{color:var(--aqua);font-weight:400}
+    .hero-copy>p{max-width:490px;color:#f5e9edba;font-size:14px;line-height:2.1;margin:0 0 30px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .hero-meta{display:flex;align-items:center;gap:25px;margin-top:47px;padding-top:22px;border-top:1px solid #ffffff24;max-width:470px}
+    .meta-item{display:flex;align-items:center;gap:10px}
+    .meta-icon{width:38px;height:38px;border:1px solid #ffffff30;border-radius:50%;display:grid;place-items:center;color:var(--aqua);font-size:16px}
+    .meta-item strong{display:block;font:700 15px 'DM Sans',sans-serif;color:#fff}
+    .meta-item small{font-size:9px;color:#f5e9ed9c}
+    .hero-visual{position:relative;padding:12px 0 32px 24px}
+    .hero-photo{height:485px;overflow:hidden;border-radius:230px 230px 18px 18px;position:relative;box-shadow:0 30px 75px #210b14a8;border:1px solid #ffffff25}
+    .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center}
+    .hero-photo:after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#240e18a8)}
+    .photo-caption{position:absolute;bottom:25px;right:30px;z-index:2;color:white}
+    .photo-caption span{font-size:10px;color:var(--aqua);letter-spacing:.12em}
+    .photo-caption strong{display:block;font-size:20px;font-weight:500;margin-top:4px}
+    .hero-stamp{position:absolute;bottom:0;left:-4px;width:124px;height:124px;border-radius:50%;background:var(--aqua);color:var(--wine);display:flex;align-items:center;justify-content:center;text-align:center;transform:rotate(-12deg);box-shadow:0 18px 40px #1608104a;border:7px solid var(--wine)}
+    .hero-stamp span{font:700 11px/1.8 'DM Sans',sans-serif;letter-spacing:.12em}
+    .hero-vertical{position:absolute;right:-37px;top:45%;writing-mode:vertical-rl;color:#ffffff75;font:10px 'DM Sans',sans-serif;letter-spacing:.26em}
+
+    /* ticker */
+    .ticker{background:var(--aqua);color:var(--wine);overflow:hidden}
+    .ticker-track{display:flex;justify-content:center;gap:32px;align-items:center;padding:13px 0;white-space:nowrap;font-size:11px;font-weight:700}
+    .ticker-dot{font-size:16px;opacity:.6}
+
+    /* about */
+    .about{padding:112px 0 105px}
+    .about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:100px;align-items:center}
+    .about-mark{position:relative;min-height:400px;display:flex;align-items:center;justify-content:center}
+    .about-mark:before{content:"";position:absolute;width:310px;height:310px;border-radius:50%;background:#ecdfd4;top:50%;left:50%;transform:translate(-50%,-50%)}
+    .about-mark img{position:relative;z-index:1;width:205px;height:205px;border-radius:22px;box-shadow:var(--shadow)}
+    .about-orbit{position:absolute;inset:19px;border:1px solid #c9b6aa;border-radius:50%;transform:rotate(-18deg)}
+    .about-tag{position:absolute;bottom:25px;right:8px;background:var(--wine);color:#fff;border-radius:50%;width:105px;height:105px;display:grid;place-items:center;text-align:center;font-size:10px;line-height:1.6;transform:rotate(9deg);z-index:2;border:5px solid var(--cream)}
+    .about-copy h2{font-size:clamp(29px,4vw,48px);line-height:1.48;font-weight:500;letter-spacing:-1.5px;margin:14px 0 20px}
+    .about-copy h2 em{font-style:normal;color:var(--wine)}
+    .about-copy p{font-size:13px;color:var(--muted);line-height:2.2;margin:0;max-width:630px}
+    .about-notes{display:flex;gap:34px;margin-top:32px;padding-top:25px;border-top:1px solid var(--line)}
+    .about-notes strong{font:700 25px 'DM Sans',sans-serif;color:var(--wine);display:block;line-height:1.1}
+    .about-notes span{font-size:10px;color:var(--muted)}
+
+    /* featured */
+    .featured{padding:90px 0 105px;background:#efe8df}
+    .featured-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .feature-card{background:var(--paper);border-radius:20px;overflow:hidden;transition:transform .3s,box-shadow .3s}
+    .feature-card:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
+    .feature-image{height:270px;overflow:hidden;background:#d8c2b1;position:relative}
+    .feature-image img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+    .feature-card:hover .feature-image img{transform:scale(1.05)}
+    .feature-pill{position:absolute;top:16px;right:16px;padding:7px 12px;border-radius:40px;background:#fffdf2e8;color:var(--wine);font-size:9px;font-weight:700}
+    .feature-body{padding:21px 22px 23px}
+    .feature-body h3{font-size:16px;margin:0 0 7px;font-weight:600}
+    .feature-body p{font-size:11px;color:var(--muted);margin:0;line-height:1.9}
+    .feature-bottom{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);margin-top:17px;padding-top:13px}
+    .price{color:var(--wine);font:700 17px 'DM Sans',sans-serif;direction:ltr}
+    .price small{font:500 9px 'Alexandria',sans-serif;margin-right:4px}
+    .feature-bottom a{font-size:10px;color:var(--wine);font-weight:700}
+
+    /* menu */
+    .menu-section{padding:110px 0 120px;background:var(--paper)}
+    .menu-head{align-items:center}
+    .menu-tools{display:flex;align-items:center;gap:10px}
+    .menu-search{position:relative}
+    .menu-search input{width:205px;padding:11px 40px 11px 15px;border:1px solid var(--line);border-radius:100px;background:#fff;font-size:11px;outline:none;transition:border .2s}
+    .menu-search input:focus{border-color:var(--wine)}
+    .search-icon{position:absolute;right:15px;top:50%;transform:translateY(-50%);color:#9a858d;font-size:17px}
+    .menu-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:29px}
+    .menu-tab{border:1px solid var(--line);background:transparent;color:#806f76;border-radius:50px;padding:10px 22px;font-size:11px;font-weight:600;transition:.2s}
+    .menu-tab:hover,.menu-tab.active{background:var(--wine);color:#fff;border-color:var(--wine)}
+    .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+    .menu-item{display:flex;justify-content:space-between;align-items:center;gap:15px;background:#faf7f2;border:1px solid #f0eae3;border-radius:15px;padding:16px 18px;min-height:84px;transition:transform .2s,border .2s}
+    .menu-item:hover{transform:translateY(-3px);border-color:#d7c3c8}
+    .menu-item[hidden]{display:none}
+    .menu-item h3{font-size:12px;font-weight:600;margin:0 0 3px}
+    .menu-item p{font-size:9px;line-height:1.7;color:#988c90;margin:0;max-width:240px}
+    .menu-item .price{flex-shrink:0;font-size:15px;background:#efe3e2;border-radius:40px;padding:5px 10px;min-width:58px;text-align:center}
+    .menu-foot{margin-top:24px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 21px;border-radius:16px;background:#f3ece5}
+    .menu-foot p{font-size:10px;color:#766a6f;margin:0}
+    .menu-foot .btn{padding:11px 18px;font-size:10px}
+    .no-results{display:none;text-align:center;color:var(--muted);font-size:13px;padding:40px 0}
+
+    /* visit */
+    .visit{padding:110px 0;background:var(--wine);color:#fff;position:relative;overflow:hidden}
+    .visit:before{content:"";position:absolute;width:460px;height:460px;border:1px solid #ffffff17;border-radius:50%;left:-210px;top:-240px}
+    .visit .eyebrow{color:var(--aqua)}
+    .visit .section-head h2{color:#fff}
+    .visit .section-head p{color:#ffffff9e}
+    .visit-grid{display:grid;grid-template-columns:1fr .95fr;gap:55px;position:relative;z-index:1}
+    .visit-info{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+    .info-card{border:1px solid #ffffff25;background:#ffffff09;border-radius:17px;padding:20px 19px;min-height:134px}
+    .info-card .icon{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#a9d0d223;color:var(--aqua);margin-bottom:14px;font-size:17px}
+    .info-card h3{font-size:12px;margin:0 0 7px;font-weight:600}
+    .info-card p,.info-card a{font-size:10px;line-height:1.9;color:#ffffffb5;margin:0}
+    .hours{margin-top:14px;border:1px solid #ffffff25;border-radius:17px;padding:17px 20px}
+    .hours h3{font-size:12px;margin:0 0 13px;color:var(--aqua)}
+    .hours-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #ffffff17;font-size:10px;color:#ffffffc1}
+    .hours-row:last-child{border:0}
+    .map-card{border-radius:22px;overflow:hidden;background:#fff;min-height:490px;position:relative;box-shadow:0 22px 65px #18081155}
+    .map-card iframe{width:100%;height:100%;min-height:490px;border:0;filter:saturate(.75)}
+    .map-label{position:absolute;bottom:16px;right:16px;left:16px;background:#fffdf2f2;color:var(--wine);border-radius:13px;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 9px 25px #0002}
+    .map-label strong{font-size:11px;display:block}
+    .map-label span{font-size:9px;color:#786971}
+    .map-label .map-go{font-size:20px;color:var(--wine)}
+
+    /* footer */
+    footer{background:#2e101c;color:#fff;padding:45px 0 22px}
+    .footer-main{display:flex;align-items:center;justify-content:space-between;gap:30px;padding-bottom:30px;border-bottom:1px solid #ffffff20}
+    .footer-brand{display:flex;align-items:center;gap:14px}
+    .footer-brand img{width:58px;height:58px;border-radius:13px}
+    .footer-brand strong{font:700 27px 'DM Sans',sans-serif;letter-spacing:.05em}
+    .footer-brand small{display:block;font-size:9px;color:#ffffff88;letter-spacing:.14em}
+    .footer-links{display:flex;gap:24px;font-size:10px;color:#ffffffad}
+    .footer-bottom{display:flex;justify-content:space-between;gap:20px;padding-top:19px;font-size:9px;color:#ffffff70}
+    .footer-bottom span:last-child{font-family:'DM Sans',sans-serif;letter-spacing:.1em}
+    .floating-order{position:fixed;left:22px;bottom:22px;z-index:40;background:var(--aqua);color:var(--wine);padding:13px 18px;border-radius:50px;font-size:11px;font-weight:700;box-shadow:0 10px 30px #32142042;display:flex;align-items:center;gap:9px;transition:transform .2s}
+    .floating-order:hover{transform:translateY(-3px)}
+    .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.visible{opacity:1;transform:none}
+
+    @media(max-width:980px){
+      .container{width:min(100% - 36px,var(--max))}
+      .nav-links{gap:20px}
+      .hero-grid{gap:35px}
+      .hero-photo{height:430px}
+      .about-grid{gap:48px}
+      .menu-grid{grid-template-columns:repeat(2,1fr)}
+      .visit-grid{gap:28px}
+    }
+    @media(max-width:720px){
+      .nav{height:72px}.brand{min-width:0}.brand-mark{width:43px;height:43px}.brand-name strong{font-size:22px}
+      .menu-toggle{display:block}.nav-actions>.btn{display:none}
+      .nav-links{display:none;position:absolute;top:71px;right:18px;left:18px;flex-direction:column;align-items:stretch;gap:0;padding:9px 17px;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+      .nav-links.open{display:flex}.nav-links a{padding:12px 4px;border-bottom:1px solid var(--line)}.nav-links a:last-child{border:0}
+      .hero{min-height:unset}.hero-grid{grid-template-columns:1fr;gap:28px;padding-block:55px 65px}
+      .hero-copy{padding:0}.hero h1{font-size:clamp(44px,12vw,64px);letter-spacing:-2px;margin-top:14px}
+      .hero-copy>p{font-size:12px}.hero-meta{margin-top:30px;gap:15px}.meta-item small{font-size:8px}
+      .hero-visual{padding:0 12px 30px 0}.hero-photo{height:370px;border-radius:180px 180px 16px 16px}.hero-stamp{width:100px;height:100px;left:0}.hero-vertical{right:-18px}
+      .ticker-track{justify-content:flex-start;padding-inline:18px;gap:20px}
+      .about{padding:75px 0}.about-grid{grid-template-columns:1fr;gap:25px}.about-mark{min-height:300px;order:2}.about-mark:before{width:235px;height:235px}.about-mark img{width:160px;height:160px}.about-orbit{inset:10px}.about-tag{width:86px;height:86px;font-size:8px;bottom:12px;right:16px}.about-copy h2{font-size:32px}
+      .about-notes{gap:22px}.about-notes strong{font-size:21px}
+      .featured,.menu-section,.visit{padding:75px 0}.section-head{align-items:flex-start;flex-direction:column;margin-bottom:27px}.section-head p{font-size:11px}.featured-grid{grid-template-columns:1fr;gap:14px}.feature-card{display:grid;grid-template-columns:.85fr 1.15fr;min-height:170px}.feature-image{height:100%;min-height:170px}.feature-body{padding:15px}.feature-body h3{font-size:13px}.feature-body p{font-size:9px}.feature-bottom{margin-top:12px;padding-top:9px}.feature-bottom a{font-size:9px}
+      .menu-head{align-items:flex-start}.menu-tools{width:100%}.menu-search{width:100%}.menu-search input{width:100%}.menu-tabs{gap:7px}.menu-tab{padding:9px 15px;font-size:10px}.menu-grid{grid-template-columns:1fr;gap:8px}.menu-item{padding:13px 15px;min-height:75px}.menu-item h3{font-size:11px}.menu-item p{font-size:8px}.menu-foot{align-items:flex-start;flex-direction:column}.menu-foot .btn{width:100%}
+      .visit-grid{grid-template-columns:1fr}.visit-info{grid-template-columns:1fr 1fr}.map-card,.map-card iframe{min-height:360px}
+      .footer-main{align-items:flex-start;flex-direction:column}.footer-links{flex-wrap:wrap;gap:15px}.footer-bottom{flex-direction:column;gap:6px}
+      .floating-order{left:14px;bottom:14px;padding:11px 15px;font-size:10px}
+    }
+    @media(max-width:390px){.hero-actions .btn{width:100%}.visit-info{grid-template-columns:1fr}.hero-meta{flex-wrap:wrap}.feature-card{grid-template-columns:.75fr 1.25fr}.feature-image{min-height:185px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="EKLA home">
+        <span class="brand-mark"><img id="navLogo" alt="شعار إيكلا"></span>
+        <span class="brand-name"><strong>EKLA</strong><small>COFFEE · DESSERT</small></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="التنقل الرئيسي">
+        <a href="#about">عن إيكلا</a><a href="#featured">اختياراتنا</a><a href="#menu">المنيو</a><a href="#visit">موقعنا</a>
+      </nav>
+      <div class="nav-actions"><a class="btn btn-primary" href="https://hungerstation.com/sa-ar/restaurants/regions/%D8%A7%D9%84%D9%87%D9%81%D9%88%D9%81/%D8%A7%D9%84%D9%85%D8%AD%D9%85%D8%AF%D9%8A%D8%A9/%D8%A5%D9%8A%D9%83%D9%84%D8%A7-115327" target="_blank" rel="noopener">اطلب الآن <span class="arrow">↗</span></a><button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false">☰</button></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">A LITTLE MOMENT, A LOT OF TASTE</span>
+          <h1>لحظتك<br><span>تستاهل إيكلا.</span></h1>
+          <p>قهوة تُحضّر على ذوقك، وحلى يكمّل اللحظة. اكتشف عالم إيكلا بين نكهات القهوة وتفاصيل الفرنش توست والحلويات.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#menu">اكتشف المنيو <span class="arrow">↓</span></a>
+            <a class="btn btn-outline" href="https://www.google.com/maps/place/Ekla+%28+alSalmaniyah%29/@25.375976,49.5589089,17z/" target="_blank" rel="noopener">اعثر علينا <span class="arrow">↗</span></a>
+          </div>
+          <div class="hero-meta">
+            <div class="meta-item"><span class="meta-icon">✳</span><div><strong>4.7 / 5</strong><small>تقييم Google</small></div></div>
+            <div class="meta-item"><span class="meta-icon">⌖</span><div><strong>الهفوف</strong><small>حي المحمدية</small></div></div>
+            <div class="meta-item"><span class="meta-icon">☕</span><div><strong>قهوة & حلى</strong><small>على مدار اليوم</small></div></div>
+          </div>
+        </div>
+        <div class="hero-visual reveal">
+          <div class="hero-photo"><img src="https://images.deliveryhero.io/image/hungerstation/restaurant/android_cover_photo/c0b88f71b7aca310238c4421abef6373.jpg?quality=85&webp=true&width=1440" alt="لاتيه إيكلا بتصميم الكوب الخاص بالمقهى"><div class="photo-caption"><span>YOUR DAILY RITUAL</span><strong>رشفة تغيّر المزاج.</strong></div></div>
+          <div class="hero-stamp"><span>BREWED<br>WITH<br>LOVE ✳</span></div>
+          <div class="hero-vertical">EKLA · AL HOFUF · SAUDI ARABIA</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-label="مجالات إيكلا"><div class="ticker-track"><span>قهوة مختصة</span><span class="ticker-dot">✳</span><span>فرنش توست</span><span class="ticker-dot">✳</span><span>حلويات يومية</span><span class="ticker-dot">✳</span><span>لحظات ألذ</span><span class="ticker-dot">✳</span><span>قهوة مختصة</span><span class="ticker-dot">✳</span><span>فرنش توست</span><span class="ticker-dot">✳</span></div></div>
+
+    <section class="about" id="about">
+      <div class="container about-grid">
+        <div class="about-mark reveal"><div class="about-orbit"></div><img id="aboutLogo" alt="شعار EKLA إيكلا"><div class="about-tag">COFFEE<br>MEETS<br>HAPPINESS</div></div>
+        <div class="about-copy reveal">
+          <span class="eyebrow">THE EKLA FEELING</span>
+          <h2>مو بس قهوة…<br><em>هي تفاصيل تصنع لحظتك.</em></h2>
+          <p>في إيكلا، تلتقي القهوة مع الحلى في تجربة بسيطة ولذيذة. من الإسبريسو والـ V60 إلى الفرنش توست بنكهات الفستق والبيكان والكراميل، اختَر ما يناسب مزاجك ودع الباقي علينا.</p>
+          <div class="about-notes"><div><strong>COFFEE</strong><span>مشروبات ساخنة وباردة</span></div><div><strong>DESSERT</strong><span>فرنش توست وكيك</span></div><div><strong>EKLA</strong><span>المحمدية · الهفوف</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="featured" id="featured">
+      <div class="container">
+        <div class="section-head reveal"><div><span class="eyebrow">A FEW GOOD THINGS</span><h2>اختيارات تستحق التجربة</h2></div><p>ثلاث نكهات من عالم إيكلا، لتبدأ منها رحلتك في المنيو.</p></div>
+        <div class="featured-grid">
+          <article class="feature-card reveal"><div class="feature-image"><img loading="lazy" src="https://images.deliveryhero.io/image/hungerstation/menuitem/image_url_ref/458096e4ed9be0cfd7bbb7c18d25ed93.jpeg?quality=85&webp=true&width=1000" alt="فرنش توست بالفستق من إيكلا"><span class="feature-pill">الأكثر تميزاً</span></div><div class="feature-body"><h3>فرنش توست بالفستق</h3><p>توست فرنسي محمّص مغطى بكريمة الفستق.</p><div class="feature-bottom"><span class="price">33 <small>ر.س</small></span><a href="#menu">ضمن المنيو ←</a></div></div></article>
+          <article class="feature-card reveal"><div class="feature-image"><img loading="lazy" src="https://hungerstation.dhmedia.io/image/global-menu-service/HS_SA/vendor/115327/product/10ecc588-2358-4a8b-b969-ae7acbaadc40.jpg?quality=85&webp=true&width=1000" alt="ماتشا إيكلا الباردة"><span class="feature-pill">لانتعاش مختلف</span></div><div class="feature-body"><h3>ماتشا</h3><p>شاي ياباني ممزوج مع الحليب.</p><div class="feature-bottom"><span class="price">23 <small>ر.س</small></span><a href="#menu">ضمن المنيو ←</a></div></div></article>
+          <article class="feature-card reveal"><div class="feature-image"><img loading="lazy" src="https://hungerstation.dhmedia.io/image/global-menu-service/HS_SA/vendor/115327/product/f6a7853c-aed3-43bf-afe6-793dbe49e9d3.jpg?quality=85&webp=true&width=1000" alt="تشيز كيك البيكان"><span class="feature-pill">لوقت الحلى</span></div><div class="feature-body"><h3>شيز كيك بيكان</h3><p>شيز كيك مغطى بصوص البيكان.</p><div class="feature-bottom"><span class="price">34 <small>ر.س</small></span><a href="#menu">ضمن المنيو ←</a></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-section" id="menu">
+      <div class="container">
+        <div class="section-head menu-head reveal"><div><span class="eyebrow">MADE FOR YOUR MOOD</span><h2>منيو إيكلا</h2></div><div class="menu-tools"><label class="menu-search"><span class="search-icon">⌕</span><input id="menuSearch" type="search" placeholder="ابحث عن صنف..." aria-label="ابحث في المنيو"></label></div></div>
+        <div class="menu-tabs reveal" role="tablist" aria-label="أقسام المنيو"><button class="menu-tab active" data-category="all" role="tab" aria-selected="true">كل الأصناف</button><button class="menu-tab" data-category="coffee" role="tab" aria-selected="false">القهوة</button><button class="menu-tab" data-category="boxes" role="tab" aria-selected="false">العلب</button><button class="menu-tab" data-category="dessert" role="tab" aria-selected="false">الحلا</button></div>
+        <div class="menu-grid" id="menuGrid">
+          <!-- Coffee -->
+          <article class="menu-item" data-category="coffee"><div><h3>قهوة اليوم باردة</h3><p>قهوة سوداء تحضر يومياً وتقدم مع مكعبات الثلج.</p></div><span class="price">15</span></article>
+          <article class="menu-item" data-category="coffee"><div><h3>شوكولاتة ساخنة مع مارشملو</h3><p>شوكولاتة ساخنة مذابة في الحليب مع المارشميلو.</p></div><span class="price">22</span></article>
+          <article class="menu-item" data-category="coffee"><div><h3>لاتيه</h3><p>مشروب مكوّن من الإسبريسو والحليب مع الرغوة الكثيفة.</p></div><span class="price">19</span></article>
+          <article class="menu-item" data-category="coffee"><div><h3>شوكولاتة ساخنة</h3><p>شوكولاتة ساخنة مذابة في الحليب.</p></div><span class="price">20</span></article>
+          <article class="menu-item" data-category="coffee"><div><h3>لاتيه فستق بارد</h3><p>إسبريسو مع الحليب والفستق ومكعبات الثلج.</p></div><span class="price">22</span></article>
+          <article class="menu-item" data-category="coffee"><div><h3>إسبريسو</h3><p>قهوة مركّزة.</p></div><span class="price">13</span></article>
+          <article class="menu-item" data-category="coffee"><div><h3>أمريكانو بارد</h3><p>قهوة أمريكية مع مكعبات الثلج.</p></div><span class="price">17</span></article>
+          <article class="menu-item" data-category="coffee"><div><h3>أمريكانو</h3><p>قهوة أمريكية سوداء.</p></div><span class="price">16</span></article>
+          <article class="menu-item" data-category="coffee"><div><h3>كراميل مملح بارد</h3><p>إسبريسو مع الحليب والكراميل المملح.</p></div><span class="price">21</span></article>
+          <article class="menu-item" data-category="coffee"><div><h3>كابتشينو</h3><p>إسبريسو مع الحليب المبخر.</p></div><span class="price">18</span></article>
+          <article class="menu-item" data-category="coffee"><div><h3>لاتيه سبانش بارد</h3><p>إسبريسو مع الحليب والحليب المحلّى ومكعبات الثلج.</p></div><span class="price">22</span></article>
+          <article class="menu-item" data-category="coffee"><div><h3>لاتيه سبانش حار</h3><p>إسبريسو مع الحليب والحليب المحلّى.</p></div><span class="price">22</span></article>
+          <article class="menu-item" data-category="coffee"><div><h3>كركديه</h3><p>أعشاب الكركديه المنقوعة تقدم مع الثلج.</p></div><span class="price">20</span></article>
+          <article class="menu-item" data-category="coffee"><div><h3>كورتادو</h3><p>إسبريسو ممزوج بكمية مساوية تقريباً من الحليب الساخن المبخر.</p></div><span class="price">16</span></article>
+          <article class="menu-item" data-category="coffee"><div><h3>فلات وايت</h3><p>إسبريسو مع طبقة رقيقة من الحليب ورغوة الحليب.</p></div><span class="price">17</span></article>
+          <article class="menu-item" data-category="coffee"><div><h3>في 60</h3><p>قهوة مقطّرة.</p></div><span class="price">21</span></article>
+          <article class="menu-item" data-category="coffee"><div><h3>في 60 بارد</h3><p>قهوة مقطّرة مع مكعبات الثلج.</p></div><span class="price">22</span></article>
+          <article class="menu-item" data-category="coffee"><div><h3>ايس في ٦٠ برازيلي</h3><p>قهوة سوداء برازيلية.</p></div><span class="price">18</span></article>
+          <article class="menu-item" data-category="coffee"><div><h3>ماتشا</h3><p>شاي ياباني ممزوج مع الحليب.</p></div><span class="price">23</span></article>
+          <!-- Boxes -->
+          <article class="menu-item" data-category="boxes"><div><h3>علبة فرنش توست صغيرة</h3><p>15 قطعة من الفرنش توست المحمّص.</p></div><span class="price">90</span></article>
+          <article class="menu-item" data-category="boxes"><div><h3>علبة فرنش توست كبيرة</h3><p>25 قطعة من الفرنش توست المحمّص.</p></div><span class="price">140</span></article>
+          <article class="menu-item" data-category="boxes"><div><h3>قهوة الجمعات</h3><p>علبة تحتوي على قهوة اليوم.</p></div><span class="price">60</span></article>
+          <!-- Dessert -->
+          <article class="menu-item" data-category="dessert"><div><h3>فرنش توست بالفستق</h3><p>توست فرنسي محمّص مغطى بكريمة الفستق.</p></div><span class="price">33</span></article>
+          <article class="menu-item" data-category="dessert"><div><h3>فرنش توست بالبيكان</h3><p>توست فرنسي محمّص مغطى بكريمة البيكان.</p></div><span class="price">35</span></article>
+          <article class="menu-item" data-category="dessert"><div><h3>فرنش توست بالكراميل المملح</h3><p>توست فرنسي محمّص مغطى بالكراميل.</p></div><span class="price">35</span></article>
+          <article class="menu-item" data-category="dessert"><div><h3>فرنش توست بالكندر</h3><p>توست فرنسي محمّص مغطى بشوكولاتة الكندر.</p></div><span class="price">33</span></article>
+          <article class="menu-item" data-category="dessert"><div><h3>فرنش توست بالشوكولاتة البلجيكية والزعتر</h3><p>توست فرنسي مع شوكولاتة بلجيكية ورشة من الزعتر.</p></div><span class="price">35</span></article>
+          <article class="menu-item" data-category="dessert"><div><h3>فرنش توست بالشوكولاتة البلجيكية</h3><p>توست فرنسي محمّص مغطى بشوكولاتة بلجيكية.</p></div><span class="price">35</span></article>
+          <article class="menu-item" data-category="dessert"><div><h3>فرنش توست مع قهوة اليوم</h3><p>فرنش توست طازج مع قهوة اليوم وإمكانية اختيار الصوص.</p></div><span class="price">48</span></article>
+          <article class="menu-item" data-category="dessert"><div><h3>كرنشي كندر</h3><p>كيك كندر مضاف إليه صوص الكندر.</p></div><span class="price">28</span></article>
+          <article class="menu-item" data-category="dessert"><div><h3>سولتد كرنشي كيك</h3><p>كيك مغطى بصوص السولتد كارمل.</p></div><span class="price">32</span></article>
+          <article class="menu-item" data-category="dessert"><div><h3>مولتن كيك</h3><p>كيك شوكولاتة محشي بالنوتيلا.</p></div><span class="price">35</span></article>
+          <article class="menu-item" data-category="dessert"><div><h3>ايكلا كيك</h3><p>كيك شوكولاتة محشي بصوص شوكولاتة أبيض.</p></div><span class="price">30</span></article>
+          <article class="menu-item" data-category="dessert"><div><h3>شيز كيك بيكان</h3><p>شيز كيك مغطى بصوص البيكان.</p></div><span class="price">34</span></article>
+        </div>
+        <div class="no-results" id="noResults">ما لقينا صنف بهذا الاسم. جرّب كلمة ثانية.</div>
+        <div class="menu-foot reveal"><p>الأسعار والأصناف كما ظهرت في قائمة إيكلا على هنقرستيشن، وقد تتغير حسب التحديثات والتوفر.</p><a class="btn btn-primary" href="https://hungerstation.com/sa-ar/restaurants/regions/%D8%A7%D9%84%D9%87%D9%81%D9%88%D9%81/%D8%A7%D9%84%D9%85%D8%AD%D9%85%D8%AF%D9%8A%D8%A9/%D8%A5%D9%8A%D9%83%D9%84%D8%A7-115327" target="_blank" rel="noopener">اطلب من هنقرستيشن <span class="arrow">↗</span></a></div>
+      </div>
+    </section>
+
+    <section class="visit" id="visit">
+      <div class="container">
+        <div class="section-head reveal"><div><span class="eyebrow">COME SAY HELLO</span><h2>ننتظرك في إيكلا</h2></div><p>مرّ علينا في المحمدية، أو اطلب المفضّل عندك إلى بابك.</p></div>
+        <div class="visit-grid">
+          <div class="reveal">
+            <div class="visit-info">
+              <div class="info-card"><span class="icon">⌖</span><h3>العنوان</h3><p>حي المحمدية، الهفوف 36421<br>الأحساء، المملكة العربية السعودية</p></div>
+              <div class="info-card"><span class="icon">☎</span><h3>تواصل معنا</h3><a href="tel:+966503211371" dir="ltr">+966 50 321 1371</a></div>
+            </div>
+            <div class="hours">
+              <h3>ساعات العمل</h3>
+              <div class="hours-row"><span>الأحد – الأربعاء</span><span dir="ltr">6:00 AM – 1:00 AM</span></div>
+              <div class="hours-row"><span>الخميس</span><span dir="ltr">6:00 AM – 2:00 AM</span></div>
+              <div class="hours-row"><span>الجمعة</span><span dir="ltr">12:00 PM – 2:00 AM</span></div>
+              <div class="hours-row"><span>السبت</span><span dir="ltr">8:00 AM – 1:00 AM</span></div>
+            </div>
+          </div>
+          <div class="map-card reveal">
+            <iframe title="موقع مقهى إيكلا على الخريطة" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=25.375976,49.5589089&z=16&output=embed"></iframe>
+            <a class="map-label" href="https://www.google.com/maps/place/Ekla+%28+alSalmaniyah%29/@25.375976,49.5589089,17z/" target="_blank" rel="noopener"><div><strong>EKLA · إيكلا</strong><span>افتح الموقع في خرائط Google</span></div><span class="map-go">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-main"><div class="footer-brand"><img id="footerLogo" alt="شعار إيكلا"><div><strong>EKLA</strong><small>COFFEE · DESSERT · GOOD MOMENTS</small></div></div><div class="footer-links"><a href="#about">عن إيكلا</a><a href="#menu">المنيو</a><a href="#visit">موقعنا</a><a href="https://hungerstation.com/sa-ar/restaurants/regions/%D8%A7%D9%84%D9%87%D9%81%D9%88%D9%81/%D8%A7%D9%84%D9%85%D8%AD%D9%85%D8%AF%D9%8A%D8%A9/%D8%A5%D9%8A%D9%83%D9%84%D8%A7-115327" target="_blank" rel="noopener">التوصيل</a></div></div>
+      <div class="footer-bottom"><span>© <span id="year"></span> EKLA. جميع الحقوق محفوظة.</span><span>MADE FOR YOUR LITTLE MOMENTS.</span></div>
+    </div>
+  </footer>
+  <a class="floating-order" href="https://hungerstation.com/sa-ar/restaurants/regions/%D8%A7%D9%84%D9%87%D9%81%D9%88%D9%81/%D8%A7%D9%84%D9%85%D8%AD%D9%85%D8%AF%D9%8A%D8%A9/%D8%A5%D9%8A%D9%83%D9%84%D8%A7-115327" target="_blank" rel="noopener">اطلب إيكلا <span class="arrow">↗</span></a>
+
+  <script>
+    // Inline the supplied logo so the page remains self-contained.
+    const logoData = 'data:image/webp;base64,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';
+    ['navLogo','aboutLogo','footerLogo'].forEach(id => { const el=document.getElementById(id); if(el) el.src=logoData; });
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile navigation
+    const toggle=document.getElementById('menuToggle');
+    const nav=document.getElementById('navLinks');
+    toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'×':'☰';});
+    nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.textContent='☰';}));
+
+    // Menu category filtering and live search
+    const tabs=[...document.querySelectorAll('.menu-tab')];
+    const items=[...document.querySelectorAll('.menu-item')];
+    const search=document.getElementById('menuSearch');
+    const noResults=document.getElementById('noResults');
+    let activeCategory='all';
+    function updateMenu(){
+      const term=search.value.trim().toLocaleLowerCase('ar');let visible=0;
+      items.forEach(item=>{
+        const categoryMatch=activeCategory==='all'||item.dataset.category===activeCategory;
+        const text=item.innerText.toLocaleLowerCase('ar');
+        const searchMatch=!term||text.includes(term);
+        const show=categoryMatch&&searchMatch;item.hidden=!show;if(show)visible++;
+      });
+      noResults.style.display=visible?'none':'block';
+    }
+    tabs.forEach(tab=>tab.addEventListener('click',()=>{activeCategory=tab.dataset.category;tabs.forEach(t=>{const active=t===tab;t.classList.toggle('active',active);t.setAttribute('aria-selected',String(active));});updateMenu();}));
+    search.addEventListener('input',updateMenu);
+
+    // Subtle entrance motion, with reduced-motion support.
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+  </script>
+</body>
+</html>
